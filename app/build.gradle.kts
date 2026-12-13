@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -13,7 +15,7 @@ fun quoted(value: String) = "\"" + value.replace("\\", "\\\\").replace("\"", "\\
 
 val anonKey = setting("SUPABASE_ANON_KEY")
 val anonPayload = anonKey.split('.').getOrNull(1)
-    ?.let { runCatching { String(java.util.Base64.getUrlDecoder().decode(it)) }.getOrNull() }
+    ?.let { runCatching { String(Base64.getUrlDecoder().decode(it)) }.getOrNull() }
 if (anonKey.startsWith("sb_secret_") || anonPayload?.contains("service_role") == true) {
     throw GradleException("SUPABASE_ANON_KEY is a secret/service-role key. Use the anon (publishable) key.")
 }
